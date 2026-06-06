@@ -1,0 +1,23 @@
+
+.movie-card {
+    transition: all 0.4s cubic-bezier(.25,.8,.25,1);
+    border: none !important;
+    background-color: #181818 !important;
+    border-radius: 8px;
+}
+
+    .movie-card:hover {
+        transform: scale(1.05);
+        z-index: 10;
+        box-shadow: 0 14px 28px rgba(0,0,0,0.5), 0 10px 10px rgba(0,0,0,0.4);
+        cursor: pointer;
+    }
+
+.btn-danger {
+    background-color: #E50914 !important;
+    border: none !important;
+}
+
+    .btn-danger:hover {
+        background-color: #b20710 !important;
+    }

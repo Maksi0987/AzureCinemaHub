@@ -1,0 +1,45 @@
+﻿@model AzureCinemaHub.Models.Movie
+
+@{
+    ViewData["Title"] = "Додати фільм";
+}
+
+<div class="container mt-4" style="max-width: 650px;">
+    <div class="mb-4">
+        <a asp-action="Index" class="text-muted text-decoration-none small">← Повернутися до каталогу</a>
+    </div>
+
+    <div class="card bg-black border border-secondary shadow-lg rounded-3">
+        <div class="card-header border-secondary bg-dark py-3 px-4">
+            <h4 class="mb-0 text-white fw-bold">🎬 Завантаження медіафайлу</h4>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="Create" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label text-light fw-bold">Назва фільму</label>
+                    <input asp-for="Title" class="form-control bg-dark text-white border-secondary" placeholder="Введіть офіційну назву" required />
+                    <span asp-validation-for="Title" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label text-light">Короткий опис / Сюжет</label>
+                    <textarea asp-for="Description" class="form-control bg-dark text-white border-secondary" rows="4" placeholder="Додайте синопсис до фільму..."></textarea>
+                    <span asp-validation-for="Description" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label text-light fw-bold">Відеофайл (Формат .mp4)</label>
+                    <input type="file" name="videoFile" class="form-control bg-dark text-white border-secondary" accept="video/mp4" required />
+                    <div class="form-text text-muted small mt-1">Файл буде безпечно збережено у приватному Azure Blob Storage.</div>
+                </div>
+
+                <div class="border-top border-secondary pt-3 d-flex justify-content-end gap-2">
+                    <a asp-action="Index" class="btn btn-secondary px-4">Скасувати</a>
+                    <button type="submit" class="btn btn-danger px-4 fw-bold">Завантажити в хмару</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

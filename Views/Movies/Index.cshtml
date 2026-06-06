@@ -1,0 +1,55 @@
+﻿@model IEnumerable<AzureCinemaHub.Models.Movie>
+
+@{
+    ViewData["Title"] = "Головна";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-5 pb-3 border-bottom border-secondary">
+        <div>
+            <h1 class="fw-bold text-light mb-1">🍿 Хмарний кінотеатр</h1>
+            <p class="text-muted mb-0">Ексклюзивна медіаплатформа "Azure Cinema Hub"</p>
+        </div>
+        <a asp-action="Create" class="btn btn-danger btn-lg px-4 fw-bold shadow-sm">
+            ➕ Додати новий фільм
+        </a>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @if (!Model.Any())
+        {
+            <div class="col-12 w-100">
+                <div class="alert alert-dark text-center py-5 border-secondary bg-black" role="alert">
+                    <h4 class="text-muted mb-3">Каталог наразі порожній</h4>
+                    <p class="text-muted small mb-4">Завантажте свій перший фільм за допомогою кнопки вище.</p>
+                    <a asp-action="Create" class="btn btn-outline-danger btn-sm">Завантажити файл</a>
+                </div>
+            </div>
+        }
+        else
+        {
+            @foreach (var item in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 movie-card shadow rounded-3 overflow-hidden">
+                        <div class="bg-dark d-flex align-items-center justify-content-center text-muted border-bottom border-secondary" style="height: 180px; background: linear-gradient(45deg, #111, #222);">
+                            <span class="fs-1">🎬</span>
+                        </div>
+                        <div class="card-body d-flex flex-column p-4">
+                            <h5 class="card-title text-white fw-bold mb-2">@item.Title</h5>
+                            <p class="card-text text-muted small flex-grow-1">
+                                @(string.IsNullOrEmpty(item.Description) ? "Опис відсутній для цього фільму." : item.Description)
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary">
+                                <small class="text-secondary">📅 @item.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy")</small>
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm px-4 fw-bold">
+                                    Дивитися
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
